@@ -1,0 +1,30 @@
+/*This is my structure table*/
+/*I will practice*/
+
+CREATE TABLE persons (
+  id SERIAL PRIMARY KEY,
+  first_name VARCHAR(50),
+  last_name VARCHAR(50),
+  age INT,
+  gender CHAR(1)  -- M / F / O
+);
+
+
+CREATE TABLE friends (
+  id SERIAL PRIMARY KEY,
+  person_id INT REFERENCES persons(id) ON DELETE CASCADE,
+  friend_id INT REFERENCES persons(id),
+  ranking INT,
+  group_where_met VARCHAR(100),
+  last_day_seen DATE,
+  trust_level DECIMAL(3,2)  -- Value between 0.00 and 1.00
+);
+
+
+CREATE TABLE meetings (
+  id SERIAL PRIMARY KEY,
+  friend_id INT REFERENCES friends(id) ON DELETE CASCADE,
+  meeting_date DATE,
+  location VARCHAR(100),
+  duration_min INT  -- Duration in minutes
+);
